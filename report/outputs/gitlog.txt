@@ -1,3 +1,4 @@
+d169890  Add LaTeX project report in the prescribed format
 cdcfe85  Document setup, API and AI usage
 8e22943  Serve the frontend on localhost only and hide developer menu
 82ceedb  Fix delete panel closing after an update
