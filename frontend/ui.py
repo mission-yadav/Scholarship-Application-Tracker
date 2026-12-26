@@ -24,5 +24,8 @@ def flash(message: str) -> None:
 
 
 def show_flash() -> None:
-    if message := st.session_state.pop("flash", None):
-        st.success(message)
+    # The container is always created. Without it, every element below moves up when the
+    # message disappears, and Streamlit then resets them (an open expander closes).
+    with st.container():
+        if message := st.session_state.pop("flash", None):
+            st.success(message)

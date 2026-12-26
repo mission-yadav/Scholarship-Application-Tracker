@@ -84,6 +84,27 @@ def test_manage_page_deletes_only_after_confirmation(page):
     assert api_client.total() == 0
 
 
+def test_layout_does_not_shift_when_the_success_message_disappears(page):
+    """The delete panel closed itself after an update because its position had changed."""
+    add()
+    app = page("manage")
+    app.selectbox[1].select("Selected")
+    app.button[0].click().run()
+    assert app.success
+    before = len(app.main.children)
+    app.checkbox[0].check().run()
+    assert not app.success
+    assert len(app.main.children) == before
+
+
+def test_dashboard_lists_every_tied_provider(page):
+    add("One", "Tata Trusts")
+    add("Two", "HDFC Bank")
+    app = page("dashboard")
+    assert app.metric[1].label == "Most Common Provider (tie)"
+    assert app.metric[1].value == "HDFC Bank, Tata Trusts"
+
+
 def test_dashboard_shows_the_three_statistics(page):
     add("One", "Tata Trusts", status="Selected")
     add("Two", "Tata Trusts", status="Rejected")

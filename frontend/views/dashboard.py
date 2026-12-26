@@ -20,15 +20,18 @@ if total == 0:
     st.info("No applications yet. Use **Add Record** to enter the first one.")
     st.stop()
 
+tie = len(common["providers"]) > 1
 left, right = st.columns([1, 2])
-left.metric("Total Scholarships Applied", total, border=True)
+left.metric("Total Scholarships Applied", total, border=True, height="stretch")
 right.metric(
-    "Most Common Provider" + (" (tie)" if len(common["providers"]) > 1 else ""),
+    "Most Common Provider" + (" (tie)" if tie else ""),
     ", ".join(common["providers"]),
+    delta=f"{common['applications']} application(s)" + (" each" if tie else ""),
+    delta_color="off",
+    delta_arrow="off",
     border=True,
+    height="stretch",
 )
-right.caption(f"{common['applications']} application(s) each" if len(common["providers"]) > 1
-              else f"{common['applications']} application(s)")
 
 st.subheader("Status-wise Summary")
 for column, status in zip(st.columns(3), api.STATUSES):
