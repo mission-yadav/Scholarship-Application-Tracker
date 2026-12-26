@@ -40,7 +40,9 @@ def connection() -> Iterator[sqlite3.Connection]:
         yield conn
 
 
-Connection = Annotated[sqlite3.Connection, Depends(connection)]
+# scope="function" ends the transaction before the response is sent. With the default
+# scope the client could receive "201 Created" before the row had been committed.
+Connection = Annotated[sqlite3.Connection, Depends(connection, scope="function")]
 
 
 def or_404(record: dict | None, application_id: int) -> dict:

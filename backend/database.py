@@ -34,7 +34,9 @@ def db_path() -> str:
 @contextmanager
 def get_connection() -> Iterator[sqlite3.Connection]:
     """Yield a connection that commits on success, rolls back on error and always closes."""
-    connection = sqlite3.connect(db_path())
+    # FastAPI may open the connection in one worker thread and use it in another.
+    # Each request has its own connection, so it is never used by two threads at once.
+    connection = sqlite3.connect(db_path(), check_same_thread=False)
     connection.row_factory = sqlite3.Row
     try:
         yield connection
