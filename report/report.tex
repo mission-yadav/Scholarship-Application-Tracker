@@ -22,7 +22,7 @@
 % first section of the template: cover, rubrics, evaluation sheet, contents
 \geometry{a4paper,top=1.25cm,bottom=2.54cm,left=2.5cm,right=2.25cm,headheight=15pt}
 \usepackage{graphicx,xcolor,array,longtable,booktabs,float,caption,enumitem,setspace,eso-pic}
-\usepackage{fancyhdr,titlesec,listings,needspace,tikz}
+\usepackage{fancyhdr,titlesec,listings,needspace,refcount,tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
@@ -65,6 +65,9 @@
   {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{black!35}{white}{\includegraphics[width=#1\textwidth]{#2}}}
   \caption{#3}\end{figure}}
 
+% first and last page of a chapter, for the contents table
+\newcommand{\pagerange}[1]{\pageref{ch:#1}%
+  \ifnum\getpagerefnumber{ch:#1}=\getpagerefnumber{ch:#1:end}\else-\pageref{ch:#1:end}\fi}
 \hypersetup{pdftitle={\projecttitle},pdfauthor={Mission Yadav}}
 \begin{document}
 \pagenumbering{roman}\pagestyle{empty}
@@ -158,6 +161,7 @@ Applications are often noted in messages, e-mails or loose spreadsheets. This ma
 \section{Scope of the Project}
 The application is meant for one student on one computer. It covers applications that have already been submitted, with the statuses Applied, Selected and Rejected. User accounts, reminders and online deployment are outside the scope. The prescribed table has no deadline column, so future deadlines are not stored; this is discussed in Chapter 10.
 
+\label{ch:1:end}
 \chapter{Requirement Analysis}\label{ch:2}
 \section{Functional Requirements}
 \begin{gridtable}
@@ -205,6 +209,7 @@ pytest and pytest-cov & 9.2.0 / 7.1.0 & Tests and code coverage \\ \hline
 \end{gridtable}
 Any computer that runs Python 3.13 and a current web browser is sufficient.
 
+\label{ch:2:end}
 \chapter{AI-Assisted Development Approach}\label{ch:3}
 \section{AI Tool Used}
 Claude Code (model Claude Opus 5.6) was the only AI tool used. It is a command-line assistant that can read files, write code, run commands and inspect their output. GitHub Copilot, ChatGPT and the other tools suggested in the instructions were not used.
@@ -252,6 +257,7 @@ Generated code was not accepted because it looked correct. It was checked in fou
 \end{enumerate}
 These checks found five errors, which are described in Chapter~\ref{ch:6}.
 
+\label{ch:3:end}
 \chapter{System Design and Architecture}\label{ch:4}
 \section{System Architecture}
 The system has three layers. The frontend sends HTTP requests to the API, and only the API opens the database.
@@ -346,6 +352,7 @@ The database contains one table, \texttt{applications}, with exactly the prescri
 \section{Technology Stack}
 The frontend uses Streamlit with pandas and Altair, the backend uses FastAPI with Pydantic, and the data is stored in SQLite through Python's \texttt{sqlite3} module. Table~\ref{tab:software} lists the versions.
 
+\label{ch:4:end}
 \chapter{Implementation}\label{ch:5}
 \section{Frontend Implementation}
 \texttt{app.py} defines the navigation, and each page is a separate file in \texttt{frontend/views}. Streamlit runs a page again from the top after every interaction. For this reason the success message is kept in the session state and shown after the rerun, and the form for a new record receives a new key after each successful save, which empties it. After an error the key stays the same and the input is preserved.
@@ -405,6 +412,7 @@ Whole request & Unknown fields are refused; an update must contain at least one 
 \end{longtable}
 \end{gridtable}
 
+\label{ch:5:end}
 \chapter{AI-Assisted Coding and Debugging}\label{ch:6}
 \section{Code Generation Using AI}
 Claude Code generated the backend first, then its tests, then the frontend. The first version of the backend passed all 42 tests that had been written up to that point. The errors described below were nevertheless present, which shows that passing tests alone were not sufficient evidence.
@@ -467,6 +475,7 @@ with st.container():
 \section{Code Improvement and Refactoring}
 The code that starts a real server for a test was first written inside one test file. When the frontend tests needed it as well, it was moved to the shared file \texttt{conftest.py}. The dependency versions were fixed in \texttt{requirements.txt} so that the behaviour, in particular that of Error 2, does not change with a later installation.
 
+\label{ch:6:end}
 \chapter{Testing and Validation}\label{ch:7}
 \section{Test Strategy}
 \begin{gridtable}
@@ -514,6 +523,7 @@ All 54 tests pass and execute 95\,\% of the statements.
 \section{Browser Walkthrough}
 A script operated the running application in Chrome: it submitted an empty form, added a record, tried to add it again, searched, changed the status, deleted the record and opened the dashboard in a phone-sized window. The screenshots in Chapter~\ref{ch:8} were taken during this run.
 
+\label{ch:7:end}
 \chapter{Results and Demonstration}\label{ch:8}
 The screenshots use the sample records added by \texttt{scripts/seed.py}.
 \section{Application Modules}
@@ -551,6 +561,7 @@ The content of the table, read directly with the \texttt{sqlite3} command-line t
 \section{Demonstration Results}
 All five features and the update and delete functions work in the running application. The figures on the dashboard agree with the content of the table: eight applications, of which three are Applied, three Selected and two Rejected, with Tata Trusts as the most common provider (three applications).
 
+\label{ch:8:end}
 \chapter{Challenges and Learning Outcomes}\label{ch:9}
 \section{Challenges Faced}
 \begin{itemize}
@@ -581,6 +592,7 @@ The following procedure proved useful: run the code instead of only reading it, 
 \item AI speeds up writing code; the responsibility for checking and understanding it remains with the developer.
 \end{itemize}
 
+\label{ch:9:end}
 \chapter{Conclusion and Future Enhancements}\label{ch:10}
 \section{Project Achievements}
 The project provides all five required features, complete CRUD operations with validation in two layers, a documented REST API with ten endpoints, and 54 automated tests with 95\,\% coverage. The frontend communicates only with the API.
@@ -605,6 +617,7 @@ The Scholarship Application Tracker gives a student one place to record applicat
 \item Pagination and online deployment
 \end{itemize}
 
+\label{ch:10:end}
 \chapter{References}\label{ch:11}
 \begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=5pt]
 \item Python Software Foundation, \emph{sqlite3: DB-API 2.0 interface for SQLite databases}. \url{https://docs.python.org/3/library/sqlite3.html}
@@ -619,6 +632,7 @@ The Scholarship Application Tracker gives a student one place to record applicat
 \item Anthropic, \emph{Claude Code} (AI tool used for development). \url{https://code.claude.com/docs}
 \end{enumerate}
 
+\label{ch:11:end}
 \chapter{Appendices}\label{ch:12}
 \section{GitHub Repository}
 Project repository:\\ {\small\repolink}
@@ -665,4 +679,5 @@ Invalid date:
 \Needspace{8\baselineskip}
 Deleting a record and reading it afterwards:
 \lstinputlisting[style=out]{outputs/api_delete.txt}
+\label{ch:12:end}
 \end{document}
