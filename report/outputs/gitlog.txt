@@ -1,0 +1,15 @@
+cdcfe85  Document setup, API and AI usage
+8e22943  Serve the frontend on localhost only and hide developer menu
+82ceedb  Fix delete panel closing after an update
+23b2f0c  Add functional tests for the Streamlit pages
+03c308f  Add start script and sample data
+725ca85  Add dashboard with total, common provider and status summary
+65c14d7  Add page to update and delete records
+cfda234  Add pages to add and view records
+86bd80d  Add Streamlit shell and REST API client
+210333d  Fix cross-thread SQLite errors and late commits
+a62720a  Add database and API tests
+1c28a44  Add FastAPI endpoints for CRUD and statistics
+0490a83  Add validation models and CRUD queries
+ce208d5  Add SQLite schema for the applications table
+8b4d339  Set up project with pinned dependencies

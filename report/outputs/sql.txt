@@ -1,0 +1,11 @@
+sqlite> SELECT * FROM applications;
+application_id          scholarship_name                  provider          applied_date   status
+--------------  ---------------------------------  -----------------------  ------------  --------
+             1  National Merit Scholarship         Ministry of Education    2026-07-14    Selected
+             2  Post-Matric Scholarship            Government of Karnataka  2026-08-03    Applied
+             3  Engineering Excellence Award       Tata Trusts              2026-08-21    Rejected
+             4  Women in Technology Grant          Tata Trusts              2026-09-05    Applied
+             5  Undergraduate Support Scholarship  Reliance Foundation      2026-09-18    Selected
+             6  Need-Based Education Grant         Tata Trusts              2026-10-02    Selected
+             7  Digital Skills Scholarship         Infosys Foundation       2026-10-27    Rejected
+             8  Future Engineers Scholarship       Reliance Foundation      2026-11-11    Applied

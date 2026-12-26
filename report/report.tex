@@ -1,0 +1,668 @@
+% Project report: Scholarship Application Tracker
+% Build: tectonic report.tex   (or: xelatex report.tex, twice)
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------------------------------------------------------------- details to fill in
+\newcommand{\projecttitle}{Scholarship Application Tracker}
+\newcommand{\todo}[1]{\textcolor{red}{#1}}            % red = still to be filled in
+\newcommand{\salutation}{\todo{Mr. / Miss.}}
+\newcommand{\studentname}{MISSION YADAV}
+\newcommand{\usn}{1BY25CS184}
+\newcommand{\guidename}{\todo{GUIDE NAME}}
+\newcommand{\guidedesignation}{\todo{Professor /Asst. / Assoc. Professor}}
+\newcommand{\repolink}{\todo{GitHub link to be added}}
+
+% ---------------------------------------------------------------- layout
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Menlo}{\setmonofont[Scale=0.84]{Menlo}}{}
+\IfFontExistsTF{Monotype Corsiva}{\newfontfamily\corsiva{Monotype Corsiva}}
+  {\newfontfamily\corsiva{texgyrechorus-mediumitalic.otf}}
+\usepackage{geometry}
+% first section of the template: cover, rubrics, evaluation sheet, contents
+\geometry{a4paper,top=1.25cm,bottom=2.54cm,left=2.5cm,right=2.25cm,headheight=15pt}
+\usepackage{graphicx,xcolor,array,longtable,booktabs,float,caption,enumitem,setspace,eso-pic}
+\usepackage{fancyhdr,titlesec,listings,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+% page border: 0.5 pt line, 24 pt from the page edge
+\AddToShipoutPictureBG{\AtPageLowerLeft{\setlength{\unitlength}{1bp}\linethickness{0.5pt}%
+  \put(24,24){\framebox(547.3,793.9){}}}}
+
+\fancypagestyle{chapters}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[L]{\normalfont\fontsize{11}{13}\selectfont Project Title: \projecttitle}%
+  \fancyfoot[L]{\normalfont\fontsize{11}{13}\selectfont\mbox{}\\\hspace*{1.27cm}Dept. of CSE, BMSIT\&M}%
+  \fancyfoot[R]{\normalfont\fontsize{11}{13}\selectfont\thepage\\\mbox{}}}
+\makeatletter\let\ps@plain\ps@chapters\makeatother
+
+\titleformat{\chapter}[display]{\normalfont\bfseries\centering\fontsize{16}{20}\selectfont}
+  {Chapter \thechapter}{2pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-18pt}{14pt}
+\titleformat{\section}{\normalfont\bfseries\fontsize{14}{17}\selectfont}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{12}{15}\selectfont}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\captionsetup{font={small,stretch=1},labelfont=bf,skip=5pt}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newenvironment{gridtable}{\begingroup\small\setstretch{1.05}\renewcommand{\arraystretch}{1.25}}{\endgroup}
+
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,framesep=4pt,xleftmargin=5pt,xrightmargin=5pt,rulecolor=\color{black!35},
+  showstringspaces=false,aboveskip=6pt,belowskip=6pt,
+  keywordstyle=\color[HTML]{1B64BE},commentstyle=\color[HTML]{4D6B4D},stringstyle=\color[HTML]{8A3B12}}
+\lstdefinestyle{py}{language=Python}
+\lstdefinestyle{out}{language={}}
+\makeatletter\newcommand{\tableinput}[1]{\@@input #1 }\makeatother  % \input that may start with \hline
+\newcommand{\screenshot}[3]{\begin{figure}[H]\centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{black!35}{white}{\includegraphics[width=#1\textwidth]{#2}}}
+  \caption{#3}\end{figure}}
+
+\hypersetup{pdftitle={\projecttitle},pdfauthor={Mission Yadav}}
+\begin{document}
+\pagenumbering{roman}\pagestyle{empty}
+
+% ---------------------------------------------------------------- cover page
+\begin{titlepage}
+\centering
+\includegraphics[width=15.6cm]{bmsit.png}\par
+\vspace{4mm}
+\includegraphics[width=2.61cm,height=3.33cm]{vtu.png}\par
+\vspace{11mm}
+{\itshape\fontsize{13}{22}\selectfont A project Work Report\\ on\par}
+{\bfseries\fontsize{16}{27}\selectfont “\MakeUppercase{\projecttitle}”\par}
+{\fontsize{13}{22}\selectfont Skill Lab- AI Assisted Software Development (1BCSK307)\par}
+{\bfseries\fontsize{13}{22}\selectfont BACHELOR OF ENGINEERING\par}
+{\fontsize{11}{19}\selectfont in\par}
+{\bfseries\fontsize{13}{22}\selectfont COMPUTER SCIENCE AND ENGINEERING\par}
+\vspace{8mm}
+{\corsiva\fontsize{16}{22}\selectfont By\par}
+\vspace{8mm}
+{\bfseries\fontsize{12}{15}\selectfont
+\begin{tabular}{@{}p{8.9cm}p{4.9cm}@{}}
+\salutation\ \studentname & USN: \usn
+\end{tabular}\par}
+\vspace{18mm}
+{\corsiva\fontsize{12}{19}\selectfont Under the guidance of\par}
+\vspace{1mm}
+{\bfseries\fontsize{13}{20}\selectfont Prof. \guidename\par}
+\vspace{1mm}
+{\fontsize{11}{18}\selectfont \guidedesignation\par}
+\vspace{10mm}
+{\bfseries\fontsize{13}{20}\selectfont 2026-2027\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------- rubrics and evaluation sheet
+\enlargethispage{1.5cm}
+{\bfseries\fontsize{14}{17}\selectfont Rubrics of Evaluation\par}
+\vspace{1mm}
+{\fontsize{10}{11.2}\selectfont\setlength{\tabcolsep}{2pt}\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1}
+\noindent\begin{tabular}[t]{|C{0.65cm}|L{2.24cm}|L{2.35cm}|L{2.24cm}|L{2.14cm}|L{2.3cm}|L{2.44cm}|C{1.14cm}|}
+\tableinput{rubrics.tex}
+\end{tabular}\par}
+
+\clearpage
+\begin{center}
+{\bfseries\fontsize{14}{17}\selectfont Evaluation Sheet\par}
+\vspace{4mm}
+{\fontsize{10}{13}\selectfont\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|C{1cm}|L{7.4cm}|C{1.9cm}|}
+\tableinput{evaluation.tex}
+\end{tabular}\par}
+\end{center}
+\vspace{28mm}
+{\bfseries\fontsize{14}{17}\selectfont\noindent Signature of Student\hfill Signature of Coordinator\par}
+
+% ---------------------------------------------------------------- contents
+\clearpage
+\begin{center}{\bfseries\fontsize{16}{20}\selectfont Contents\par}\end{center}
+{\fontsize{10}{15}\selectfont\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|C{1.35cm}|L{3.5cm}|p{9.15cm}|C{1.35cm}|}
+\tableinput{contents.tex}
+\end{tabular}\par}
+
+% ---------------------------------------------------------------- chapters
+\clearpage
+\newgeometry{top=2.54cm,bottom=2.54cm,left=2.54cm,right=2.54cm,headheight=15pt,headsep=0.6cm,footskip=0.8cm}
+\pagenumbering{arabic}\pagestyle{chapters}
+\onehalfspacing
+
+\chapter{Introduction}\label{ch:1}
+\section{Introduction to the Project}
+The Scholarship Application Tracker is a small web application in which a student records every scholarship applied for, together with its provider, the date of application and the current decision. It answers three questions at a glance: how many scholarships have been applied for, which provider appears most often, and how many applications are still open, selected or rejected.
+
+The application has a Streamlit frontend, a REST API written with FastAPI and an SQLite database named \texttt{scholarship.db}. It was built with the help of an AI coding assistant, Claude Code, as part of the Skill Lab on AI Assisted Software Development.
+
+\section{Problem Statement}
+Students apply for many scholarships and must keep track of deadlines and decisions. The aim is to build a Scholarship Application Tracker application that stores each application in a database, allows it to be viewed and maintained, and summarises the results.
+
+\section{Motivation}
+Applications are often noted in messages, e-mails or loose spreadsheets. This makes it easy to enter an application twice, to forget to record a decision, or to lose sight of how many applications are still open. A dedicated application can check the data when it is entered and keep the totals up to date without manual counting.
+
+\section{Objectives}
+\begin{itemize}
+\item Implement the five features of the problem statement: add record, view records, total scholarships applied, most common provider and status-wise summary.
+\item Provide complete create, read, update and delete (CRUD) operations with input validation.
+\item Perform every database operation through a REST API.
+\item Use an AI-assisted tool for the development, and keep a record of the prompt, the errors in the generated code and their fixes.
+\item Maintain the project in Git with meaningful commits.
+\end{itemize}
+
+\section{Scope of the Project}
+The application is meant for one student on one computer. It covers applications that have already been submitted, with the statuses Applied, Selected and Rejected. User accounts, reminders and online deployment are outside the scope. The prescribed table has no deadline column, so future deadlines are not stored; this is discussed in Chapter 10.
+
+\chapter{Requirement Analysis}\label{ch:2}
+\section{Functional Requirements}
+\begin{gridtable}
+\begin{longtable}{|C{1cm}|L{4cm}|L{9.6cm}|}
+\caption{Functional requirements}\\ \hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Description} \\ \hline\endfirsthead
+\hline \textbf{ID} & \textbf{Requirement} & \textbf{Description} \\ \hline\endhead
+FR1 & Add Record & Store a scholarship name, provider, applied date and status. \\ \hline
+FR2 & View Records & List all records, newest first, with a text search and a status filter. \\ \hline
+FR3 & Total Scholarships Applied & Show the number of records. \\ \hline
+FR4 & Most Common Provider & Show the provider with the most applications, or every such provider if there is a tie. \\ \hline
+FR5 & Status-wise Summary & Show the number of Applied, Selected and Rejected records. \\ \hline
+FR6 & Update and Delete & Change any field of a record, or remove a record after confirmation. \\ \hline
+FR7 & REST API & Make every database operation available over HTTP. The frontend must not open the database. \\ \hline
+\end{longtable}
+\end{gridtable}
+
+\section{Non-Functional Requirements}
+\begin{itemize}
+\item \textbf{Validity:} invalid data is refused by the API and, independently, by the constraints of the database.
+\item \textbf{Reliability:} parallel requests must not fail, and a success response is sent only after the data has been saved.
+\item \textbf{Usability:} errors are shown as readable messages, the input is kept after an error, and deleting requires confirmation.
+\item \textbf{Security:} all values are passed to SQL as parameters, and both servers accept connections only from the same computer.
+\item \textbf{Maintainability:} database, validation, queries, endpoints and pages are in separate modules, covered by automated tests.
+\end{itemize}
+
+\section{User Requirements}
+The user is a student without technical knowledge. The user needs to enter an application in one short form, find it again by name or provider, change its status when a decision arrives, correct mistakes, and see the summary without calculating anything.
+
+\section{Technology Requirements}
+\begin{gridtable}
+\begin{longtable}{|L{4.2cm}|L{3.4cm}|L{7cm}|}
+\caption{Software used}\label{tab:software}\\ \hline
+\textbf{Component} & \textbf{Version} & \textbf{Purpose} \\ \hline\endfirsthead
+Python & 3.13 & Programming language \\ \hline
+Streamlit & 1.69.0 & Frontend (mandatory) \\ \hline
+SQLite & included in Python & Database (mandatory) \\ \hline
+venv & included in Python & Virtual environment (mandatory) \\ \hline
+Git & 2.56 & Version control (mandatory) \\ \hline
+FastAPI and Uvicorn & 0.168.5 / 0.58.0 & REST API and its web server \\ \hline
+Requests & 2.34.2 & HTTP calls from the frontend \\ \hline
+pandas and Altair & 3.1.2 / 6.4.0 & Table and chart \\ \hline
+pytest and pytest-cov & 9.2.0 / 7.1.0 & Tests and code coverage \\ \hline
+\end{longtable}
+\end{gridtable}
+Any computer that runs Python 3.13 and a current web browser is sufficient.
+
+\chapter{AI-Assisted Development Approach}\label{ch:3}
+\section{AI Tool Used}
+Claude Code (model Claude Opus 5.6) was the only AI tool used. It is a command-line assistant that can read files, write code, run commands and inspect their output. GitHub Copilot, ChatGPT and the other tools suggested in the instructions were not used.
+
+\section{Purpose of Using AI}
+Claude Code was used for all steps of the expected workflow: analysing the requirements, designing the table, generating the application and its tests, finding and correcting errors, making the Git commits, and preparing the documentation and the draft of this report.
+
+\section{Prompt Given}
+The project was requested with a single prompt. The problem statement and the USN row were attached as screenshots, together with the instruction sheet and the report format:
+\begin{quote}\itshape
+make this project according to these instructions [instruction.pdf] [AI Skill Lab Report format.docx] then make this report using latex and strictly follow the format and store it on desktop
+\end{quote}
+The detail came from the attached documents rather than from the wording of the prompt. Claude Code divided the task into the steps shown in Table~\ref{tab:steps}.
+
+\begin{gridtable}
+\begin{longtable}{|L{3.6cm}|L{11cm}|}
+\caption{How the prompt was carried out}\label{tab:steps}\\ \hline
+\textbf{Step} & \textbf{Work done} \\ \hline\endfirsthead
+\hline \textbf{Step} & \textbf{Work done} \\ \hline\endhead
+Requirement analysis & Read the problem statement, instruction sheet and report format; combined their requirements. \\ \hline
+Database design & Wrote the schema of the \texttt{applications} table with its constraints. \\ \hline
+Application generation & Wrote the validation models, queries, API endpoints and Streamlit pages. \\ \hline
+Testing & Wrote automated tests, ran a load test and operated the application in a real browser. \\ \hline
+Documentation & Wrote the README, the AI usage log and this report. \\ \hline
+Git operations & Committed each step separately. \\ \hline
+\end{longtable}
+\end{gridtable}
+
+\section{AI-Generated Suggestions}
+Besides the code itself, the assistant suggested several design decisions that the problem statement leaves open:
+\begin{itemize}
+\item Repeat the validation as constraints in the database, so that wrong data cannot be stored even without the API.
+\item Refuse a second record with the same scholarship, provider and date, ignoring upper and lower case.
+\item Report every provider in a tie instead of picking one arbitrarily.
+\item Return a count of zero for a status without records, so that the summary always has three values.
+\end{itemize}
+
+\section{Evaluation of the Suggestions}
+Generated code was not accepted because it looked correct. It was checked in four ways, all carried out within the Claude Code session:
+\begin{enumerate}
+\item Automated tests compare the behaviour with the requirements.
+\item A load test sends parallel requests to a running server.
+\item A scripted walkthrough operates every page in the Chrome browser, and the screenshots are inspected.
+\item For each serious error, a new test is first run against the faulty code to prove that it detects the error.
+\end{enumerate}
+These checks found five errors, which are described in Chapter~\ref{ch:6}.
+
+\chapter{System Design and Architecture}\label{ch:4}
+\section{System Architecture}
+The system has three layers. The frontend sends HTTP requests to the API, and only the API opens the database.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,minimum height=1.5cm,text width=3.1cm},>={Stealth}]
+\node[box,fill=blue!6] (ui) {\textbf{Frontend}\\Streamlit\\port 8501};
+\node[box,fill=green!7,right=2.1cm of ui] (api) {\textbf{REST API}\\FastAPI, Uvicorn\\port 8010};
+\node[box,fill=orange!10,right=2.1cm of api] (db) {\textbf{Database}\\SQLite\\\texttt{scholarship.db}};
+\draw[<->] (ui) -- node[above]{HTTP} node[below]{JSON} (api);
+\draw[<->] (api) -- node[above]{SQL} node[below]{rows} (db);
+\end{tikzpicture}
+\caption{System architecture}
+\end{figure}
+
+\section{Frontend Design}
+The sidebar leads to four pages. \textbf{Dashboard} shows features 3 to 5, \textbf{Add Record} contains the input form, \textbf{View Records} shows the searchable table, and \textbf{Update / Delete} maintains a selected record. All requests go through one module, \texttt{api\_client.py}, which also turns API errors into readable messages.
+
+\section{Backend Design}
+\begin{gridtable}
+\begin{longtable}{|L{3.6cm}|L{11cm}|}
+\caption{Backend modules}\\ \hline
+\textbf{Module} & \textbf{Responsibility} \\ \hline\endfirsthead
+\texttt{main.py} & Endpoints, status codes and error handling \\ \hline
+\texttt{schemas.py} & Validation of requests and format of responses (Pydantic) \\ \hline
+\texttt{crud.py} & All SQL statements \\ \hline
+\texttt{database.py} & Schema, connection and transaction handling \\ \hline
+\end{longtable}
+\end{gridtable}
+
+\section{Database Schema}
+The database contains one table, \texttt{applications}, with exactly the prescribed columns. Since there is only one entity, there are no relationships to other tables.
+\begin{gridtable}
+\begin{longtable}{|L{3.5cm}|L{2cm}|L{8.7cm}|}
+\caption{Table \texttt{applications}}\\ \hline
+\textbf{Column} & \textbf{Type} & \textbf{Constraints} \\ \hline\endfirsthead
+\texttt{application\_id} & INTEGER & Primary key, assigned automatically \\ \hline
+\texttt{scholarship\_name} & TEXT & Required, 3 to 150 characters \\ \hline
+\texttt{provider} & TEXT & Required, 2 to 100 characters, indexed \\ \hline
+\texttt{applied\_date} & TEXT & Required, valid date in the form YYYY-MM-DD \\ \hline
+\texttt{status} & TEXT & Applied, Selected or Rejected; default Applied; indexed \\ \hline
+\multicolumn{3}{|L{14.6cm}|}{The combination of \texttt{scholarship\_name}, \texttt{provider} and \texttt{applied\_date} must be unique, ignoring case.} \\ \hline
+\end{longtable}
+\end{gridtable}
+
+\section{UML Diagrams}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,uc/.style={draw,ellipse,minimum width=5.4cm,minimum height=0.82cm,inner sep=1pt}]
+\foreach \t [count=\i] in {Add record,View and search records,Update record,Delete record,View total applications,View most common provider,View status-wise summary}
+  \node[uc] (u\i) at (5.2,-\i*1.0) {\t};
+\node[draw,fit=(u1)(u7),inner xsep=10pt,inner ysep=8pt,label=above:\textbf{Scholarship Application Tracker}] {};
+\begin{scope}[shift={(-1.6,-3.8)}]
+\draw (0,0.55) circle (0.22); \draw (0,0.33)--(0,-0.35) (-0.35,0.1)--(0.35,0.1) (0,-0.35)--(-0.28,-0.8) (0,-0.35)--(0.28,-0.8);
+\node at (0,-1.1) {Student};
+\end{scope}
+\foreach \i in {1,...,7} \draw (-1.15,-3.75) -- (u\i.west);
+\end{tikzpicture}
+\caption{Use case diagram}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth},life/.style={draw,minimum width=2.5cm,minimum height=0.7cm,fill=black!4}]
+\foreach \n/\x in {Student/0,Streamlit page/4,FastAPI/8.4,SQLite/12.4} {\node[life] at (\x,0) {\n}; \draw[dashed] (\x,-0.35)--(\x,-7.1);}
+\draw[->] (0,-0.9)--node[above]{fill in form, submit}(4,-0.9);
+\draw[->] (4,-1.7)--node[above]{POST /applications}(8.4,-1.7);
+\draw[->] (8.4,-2.1)--(8.9,-2.1)--(8.9,-2.5)--(8.4,-2.5); \node[right] at (8.95,-2.3) {validate};
+\draw[->] (8.4,-3.3)--node[above]{INSERT}(12.4,-3.3);
+\draw[->,dashed] (12.4,-4.0)--node[above]{new row}(8.4,-4.0);
+\draw[->] (8.4,-4.7)--node[above]{COMMIT}(12.4,-4.7);
+\draw[->,dashed] (8.4,-5.5)--node[above]{201 Created, record}(4,-5.5);
+\draw[->,dashed] (4,-6.3)--node[above]{success message}(0,-6.3);
+\end{tikzpicture}
+\caption{Sequence diagram for adding a record}
+\end{figure}
+
+\section{Workflow}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth},st/.style={draw,rounded corners=2pt,align=center,minimum height=0.95cm,text width=2.75cm,fill=black!3},dec/.style={draw,diamond,aspect=2.1,align=center,inner sep=0pt,fill=black!3}]
+\node[st] (a) {Enter application};
+\node[dec,right=0.8cm of a] (b) {Valid and\\not duplicate?};
+\node[st,right=1cm of b] (c) {Stored with status Applied};
+\node[st,below=1cm of c] (d) {Decision arrives: update status};
+\node[st,left=1.05cm of d] (e) {Dashboard shows new totals};
+\node[st,below=1cm of a] (f) {Error message, input is kept};
+\draw[->] (a)--(b); \draw[->] (b)--node[above]{yes}(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+\draw[->] (b.south) |- node[pos=0.25,left]{no} ($(f.north)+(0.7,0.35)$) -- ($(f.north)+(0.7,0)$);
+\draw[->] ($(f.north)+(-0.7,0)$)--($(a.south)+(-0.7,0)$);
+\end{tikzpicture}
+\caption{Workflow of an application}
+\end{figure}
+
+\section{Technology Stack}
+The frontend uses Streamlit with pandas and Altair, the backend uses FastAPI with Pydantic, and the data is stored in SQLite through Python's \texttt{sqlite3} module. Table~\ref{tab:software} lists the versions.
+
+\chapter{Implementation}\label{ch:5}
+\section{Frontend Implementation}
+\texttt{app.py} defines the navigation, and each page is a separate file in \texttt{frontend/views}. Streamlit runs a page again from the top after every interaction. For this reason the success message is kept in the session state and shown after the rerun, and the form for a new record receives a new key after each successful save, which empties it. After an error the key stays the same and the input is preserved.
+
+\section{Backend Implementation}
+Each endpoint receives validated data and a database connection, calls one function in \texttt{crud.py} and returns the result. Errors are handled centrally: a violated uniqueness rule becomes status 409, and an unavailable database becomes status 503.
+\lstinputlisting[style=py,firstline=74,lastline=78]{../backend/main.py}
+
+\section{Database Connectivity}
+Every request uses its own connection. The context manager below commits when the request succeeds, rolls back when an error occurs and always closes the connection.
+\lstinputlisting[style=py,firstline=34,lastline=48]{../backend/database.py}
+
+\section{REST API Development}
+\begin{gridtable}
+\begin{longtable}{|L{1.5cm}|L{4.6cm}|L{3.8cm}|L{1.4cm}|L{2.3cm}|}
+\caption{API endpoints}\label{tab:api}\\ \hline
+\textbf{Method} & \textbf{Path} & \textbf{Purpose} & \textbf{Success} & \textbf{Errors} \\ \hline\endfirsthead
+\hline \textbf{Method} & \textbf{Path} & \textbf{Purpose} & \textbf{Success} & \textbf{Errors} \\ \hline\endhead
+POST & \texttt{/applications} & Add a record & 201 & 409, 422 \\ \hline
+GET & \texttt{/applications} & List, search, filter & 200 & 422 \\ \hline
+GET & \texttt{/applications/\{id\}} & Read one record & 200 & 404, 422 \\ \hline
+PUT & \texttt{/applications/\{id\}} & Replace a record & 200 & 404, 409, 422 \\ \hline
+PATCH & \texttt{/applications/\{id\}} & Change some fields & 200 & 404, 409, 422 \\ \hline
+DELETE & \texttt{/applications/\{id\}} & Delete a record & 204 & 404, 422 \\ \hline
+GET & \texttt{/stats/total} & Feature 3 & 200 & \\ \hline
+GET & \texttt{/stats/common-provider} & Feature 4 & 200 & \\ \hline
+GET & \texttt{/stats/status-summary} & Feature 5 & 200 & \\ \hline
+GET & \texttt{/health} & Check that the API runs & 200 & \\ \hline
+\end{longtable}
+\end{gridtable}
+FastAPI generates interactive documentation of these endpoints at \texttt{/docs}.
+
+\section{CRUD Operations}
+\begin{gridtable}
+\begin{longtable}{|L{2.2cm}|L{3.6cm}|L{4.8cm}|L{3.2cm}|}
+\caption{CRUD operations in each layer}\\ \hline
+\textbf{Operation} & \textbf{Page} & \textbf{Request} & \textbf{SQL} \\ \hline\endfirsthead
+Create & Add Record & POST & INSERT \\ \hline
+Read & View Records & GET & SELECT \\ \hline
+Update & Update / Delete & PATCH (only changed fields) & UPDATE \\ \hline
+Delete & Update / Delete & DELETE & DELETE \\ \hline
+\end{longtable}
+\end{gridtable}
+The statistics are calculated by SQL. The query for feature 4 counts the applications per provider; because the column ignores case, “HDFC Bank” and “hdfc bank” count as one provider.
+\lstinputlisting[style=py,firstline=66,lastline=75]{../backend/crud.py}
+
+\section{Validation}
+\begin{gridtable}
+\begin{longtable}{|L{3.4cm}|L{11.2cm}|}
+\caption{Validation rules of the API}\\ \hline
+\textbf{Field} & \textbf{Rule} \\ \hline\endfirsthead
+Scholarship name & 3 to 150 characters after removing surrounding spaces \\ \hline
+Provider & 2 to 100 characters after removing surrounding spaces \\ \hline
+Applied date & Existing calendar date, not before 1 January 2000 and not in the future \\ \hline
+Status & Applied, Selected or Rejected \\ \hline
+Whole request & Unknown fields are refused; an update must contain at least one field \\ \hline
+\end{longtable}
+\end{gridtable}
+
+\chapter{AI-Assisted Coding and Debugging}\label{ch:6}
+\section{Code Generation Using AI}
+Claude Code generated the backend first, then its tests, then the frontend. The first version of the backend passed all 42 tests that had been written up to that point. The errors described below were nevertheless present, which shows that passing tests alone were not sufficient evidence.
+
+\section{Error Identification and Debugging}
+\subsection{Error 1: parallel requests failed}
+A load test with 16 threads against a running server produced many internal errors:
+\begin{lstlisting}[style=out]
+sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread.
+\end{lstlisting}
+\textbf{Cause:} FastAPI runs ordinary functions in a pool of threads. The connection could be opened in one thread and used in another, which \texttt{sqlite3} forbids by default. The test client sent one request at a time and therefore did not reveal the error.\\
+\textbf{Fix:} the check is switched off. This is safe here because each request has its own connection, which is never used by two threads at the same time.
+
+\subsection{Error 2: response sent before the data was saved}
+In the FastAPI version used, the code after \texttt{yield} in a dependency runs after the response has been sent by default. The generated code committed the transaction at that point. A client could receive 201 Created for a record that did not exist yet.
+
+The error did not appear in the load test. To prove it, the commit was artificially delayed by half a second:
+\begin{gridtable}
+\begin{longtable}{|L{5.4cm}|L{4.4cm}|L{4.4cm}|}
+\caption{Effect of a commit delayed by 0.5 s}\\ \hline
+ & \textbf{Generated code} & \textbf{Corrected code} \\ \hline\endfirsthead
+Response to POST & 201 after 0.04 s & 201 after 0.54 s \\ \hline
+Reading the record immediately & 404 Not Found & 200 OK \\ \hline
+\end{longtable}
+\end{gridtable}
+\textbf{Fix:} the dependency is declared with \texttt{scope="function"}, which ends the transaction before the response is sent.
+
+\subsection{Error 3: delete panel closed by itself}
+During the browser walkthrough the Delete button could not be found. After a record had been updated, ticking “Yes, delete it” closed the panel. \textbf{Cause:} the success message disappeared at the next rerun, all elements below it moved up by one position, and Streamlit treated the panel as a new, closed one. \textbf{Fix:} the message now has a permanent container.
+
+\subsection{Errors 4 and 5: configuration and layout}
+The start-up output showed that Streamlit was reachable from the whole network, so the address was restricted to the local computer. A screenshot showed that the application count of the most common provider was displayed outside its card; it was moved into the card.
+
+\section{Comparison of AI-Generated and Modified Code}
+\textbf{Error 1}, \texttt{database.py}:
+\begin{lstlisting}[style=py]
+# generated
+connection = sqlite3.connect(db_path())
+# modified
+connection = sqlite3.connect(db_path(), check_same_thread=False)
+\end{lstlisting}
+\textbf{Error 2}, \texttt{main.py}:
+\begin{lstlisting}[style=py]
+# generated
+Connection = Annotated[sqlite3.Connection, Depends(connection)]
+# modified
+Connection = Annotated[sqlite3.Connection, Depends(connection, scope="function")]
+\end{lstlisting}
+\textbf{Error 3}, \texttt{ui.py}:
+\begin{lstlisting}[style=py]
+# generated
+if message := st.session_state.pop("flash", None):
+    st.success(message)
+# modified
+with st.container():
+    if message := st.session_state.pop("flash", None):
+        st.success(message)
+\end{lstlisting}
+
+\section{Code Improvement and Refactoring}
+The code that starts a real server for a test was first written inside one test file. When the frontend tests needed it as well, it was moved to the shared file \texttt{conftest.py}. The dependency versions were fixed in \texttt{requirements.txt} so that the behaviour, in particular that of Error 2, does not change with a later installation.
+
+\chapter{Testing and Validation}\label{ch:7}
+\section{Test Strategy}
+\begin{gridtable}
+\begin{longtable}{|L{3.4cm}|L{3.9cm}|L{5.2cm}|C{1.3cm}|}
+\caption{Automated tests}\\ \hline
+\textbf{Type} & \textbf{File} & \textbf{What is tested} & \textbf{Tests} \\ \hline\endfirsthead
+Unit & \texttt{test\_database.py} & Columns, constraints, rollback & 8 \\ \hline
+Integration & \texttt{test\_api\_crud.py} & CRUD, validation, status codes & 28 \\ \hline
+Integration & \texttt{test\_api\_stats.py} & Features 3 to 5, health check & 6 \\ \hline
+Integration & \texttt{test\_concurrency.py} & Parallel requests, commit order & 2 \\ \hline
+Functional & \texttt{test\_frontend.py} & Pages connected to a running API & 10 \\ \hline
+\multicolumn{3}{|r|}{\textbf{Total}} & \textbf{54} \\ \hline
+\end{longtable}
+\end{gridtable}
+Every test uses a temporary database, so the tests never touch \texttt{scholarship.db}.
+
+\section{Test Cases}
+\begin{gridtable}
+\begin{longtable}{|C{0.8cm}|L{6.8cm}|L{4.9cm}|C{1.3cm}|}
+\caption{Selected test cases}\\ \hline
+\textbf{No.} & \textbf{Input or action} & \textbf{Expected and actual result} & \textbf{Result} \\ \hline\endfirsthead
+\hline \textbf{No.} & \textbf{Input or action} & \textbf{Expected and actual result} & \textbf{Result} \\ \hline\endhead
+1 & Add a valid record & 201, record with new ID & Pass \\ \hline
+2 & Name empty, only spaces or 151 characters & 422, nothing stored & Pass \\ \hline
+3 & Applied date tomorrow & 422, nothing stored & Pass \\ \hline
+4 & Applied date 2026-02-30 & 422, nothing stored & Pass \\ \hline
+5 & Status “Pending” & 422, nothing stored & Pass \\ \hline
+6 & Same record again in capital letters & 409 & Pass \\ \hline
+7 & Search for \texttt{' OR 1=1 --} & Treated as text, no records found & Pass \\ \hline
+8 & Change only the status & 200, other fields unchanged & Pass \\ \hline
+9 & Read, update or delete an unknown ID & 404 & Pass \\ \hline
+10 & Two providers with equal counts & Both providers returned & Pass \\ \hline
+11 & Statistics of an empty database & Zero values, no error & Pass \\ \hline
+12 & 100 parallel additions, 16 at a time & All succeed, total is 100 & Pass \\ \hline
+13 & Delete without confirmation & Button is disabled & Pass \\ \hline
+14 & Open a page while the API is stopped & Readable error message & Pass \\ \hline
+\end{longtable}
+\end{gridtable}
+
+\section{Test Results and Code Coverage}
+All 54 tests pass and execute 95\,\% of the statements.
+\lstinputlisting[style=out]{outputs/coverage.txt}
+\texttt{app.py} shows 0\,\% because the frontend tests open the pages directly instead of through the navigation. The navigation was checked in the browser walkthrough. High coverage does not prove the absence of errors: Errors 1 and 2 were in lines that the tests had already executed.
+
+\section{Browser Walkthrough}
+A script operated the running application in Chrome: it submitted an empty form, added a record, tried to add it again, searched, changed the status, deleted the record and opened the dashboard in a phone-sized window. The screenshots in Chapter~\ref{ch:8} were taken during this run.
+
+\chapter{Results and Demonstration}\label{ch:8}
+The screenshots use the sample records added by \texttt{scripts/seed.py}.
+\section{Application Modules}
+\screenshot{0.92}{dashboard.png}{Dashboard with features 3, 4 and 5}
+\screenshot{0.92}{add_success.png}{Feature 1: record added}
+\screenshot{0.86}{add_validation.png}{Validation of required fields}
+\screenshot{0.86}{add_duplicate.png}{Duplicate record refused by the API; the input is kept}
+\screenshot{0.92}{records.png}{Feature 2: view records}
+\screenshot{0.92}{records_filtered.png}{Search for “tata”}
+\screenshot{0.86}{update.png}{Status changed to Selected}
+\screenshot{0.86}{delete_confirm.png}{Deleting requires confirmation}
+
+\Needspace{16\baselineskip}
+\section{API Responses}
+\Needspace{8\baselineskip}
+The JSON is shown with spaces added after the commas.
+
+Creating a record:
+\lstinputlisting[style=out]{outputs/api_create.txt}
+\Needspace{8\baselineskip}
+Sending the same record again:
+\lstinputlisting[style=out]{outputs/api_duplicate.txt}
+\Needspace{8\baselineskip}
+Changing only the status:
+\lstinputlisting[style=out]{outputs/api_patch.txt}
+\Needspace{8\baselineskip}
+The three statistics:
+\lstinputlisting[style=out]{outputs/api_stats.txt}
+\screenshot{0.86}{swagger.png}{Interactive API documentation}
+
+\section{Database Operations}
+The content of the table, read directly with the \texttt{sqlite3} command-line tool:
+\lstinputlisting[style=out,basicstyle=\ttfamily\tiny]{outputs/sql.txt}
+
+\section{Demonstration Results}
+All five features and the update and delete functions work in the running application. The figures on the dashboard agree with the content of the table: eight applications, of which three are Applied, three Selected and two Rejected, with Tata Trusts as the most common provider (three applications).
+
+\chapter{Challenges and Learning Outcomes}\label{ch:9}
+\section{Challenges Faced}
+\begin{itemize}
+\item \textbf{Combining two specifications.} The problem statement asks for Streamlit and SQLite only, while the instruction sheet also requires a REST API through which all database operations pass. This led to the three-layer design.
+\item \textbf{Errors that depend on timing.} Errors 1 and 2 did not occur when requests were sent one after another. They required a real server, parallel requests and an artificial delay.
+\item \textbf{The execution model of Streamlit.} Because the page is rerun after every action, messages, form content and open panels must be handled deliberately.
+\end{itemize}
+
+\section{AI-Generated Errors}
+The five errors are listed in Chapter~\ref{ch:6} and in \texttt{docs/AI\_LOG.md}. No invented functions or libraries were found in the generated code. The errors were of a less obvious kind: the code looked plausible and passed the tests written with it, but relied on wrong assumptions about threads, the order of events and page layout.
+
+\section{Limitations of AI Tools}
+\begin{itemize}
+\item The assistant writes both the code and the tests, so both can share the same wrong assumption.
+\item Behaviour can differ between library versions, and the assistant may rely on knowledge of an older one.
+\item Visual problems are found only when the result is actually looked at.
+\item The assistant cannot decide what the user really needs; open points in the requirements have to be settled by a person.
+\end{itemize}
+
+\section{Verification of AI-Generated Code}
+The following procedure proved useful: run the code instead of only reading it, test under realistic conditions, reproduce an error before correcting it, and keep a test that fails without the correction.
+
+\section{Lessons Learned}
+\begin{itemize}
+\item Passing tests show only that the tested situations work.
+\item Rules placed in the database protect the data even when another layer contains an error.
+\item Small commits make it possible to see when an error was introduced and how it was corrected.
+\item AI speeds up writing code; the responsibility for checking and understanding it remains with the developer.
+\end{itemize}
+
+\chapter{Conclusion and Future Enhancements}\label{ch:10}
+\section{Project Achievements}
+The project provides all five required features, complete CRUD operations with validation in two layers, a documented REST API with ten endpoints, and 54 automated tests with 95\,\% coverage. The frontend communicates only with the API.
+
+\section{Conclusion}
+The Scholarship Application Tracker gives a student one place to record applications and see their results. The project also shows both sides of AI-assisted development: a complete application was generated from one prompt and the attached documents, but its most serious errors were found only through systematic testing.
+
+\section{Limitations}
+\begin{itemize}
+\item Deadlines are not stored, although the scenario mentions them, because the prescribed table has no column for them.
+\item There are no user accounts. The application is suitable only for a single user on the local computer.
+\item The history of status changes is not recorded.
+\item All matching records are returned at once, which would become slow with a very large number of records.
+\end{itemize}
+
+\section{Future Enhancements}
+\begin{itemize}
+\item Deadline column with reminders for approaching dates
+\item Login, so that several students can use one installation
+\item Scholarship amount and uploaded documents for each application
+\item Export of the records to CSV or PDF
+\item Pagination and online deployment
+\end{itemize}
+
+\chapter{References}\label{ch:11}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=5pt]
+\item Python Software Foundation, \emph{sqlite3: DB-API 2.0 interface for SQLite databases}. \url{https://docs.python.org/3/library/sqlite3.html}
+\item Python Software Foundation, \emph{venv: Creation of virtual environments}. \url{https://docs.python.org/3/library/venv.html}
+\item FastAPI, \emph{Documentation}. \url{https://fastapi.tiangolo.com/}
+\item Pydantic, \emph{Documentation}. \url{https://docs.pydantic.dev/}
+\item Streamlit, \emph{Documentation}. \url{https://docs.streamlit.io/}
+\item SQLite, \emph{Documentation}. \url{https://www.sqlite.org/docs.html}
+\item Vega-Altair, \emph{Documentation}. \url{https://altair-viz.github.io/}
+\item pytest, \emph{Documentation}. \url{https://docs.pytest.org/}
+\item Git, \emph{Documentation}. \url{https://git-scm.com/doc}
+\item Anthropic, \emph{Claude Code} (AI tool used for development). \url{https://code.claude.com/docs}
+\end{enumerate}
+
+\chapter{Appendices}\label{ch:12}
+\section{GitHub Repository}
+Project repository: \repolink
+
+Commit history at the time of writing, newest first:
+\lstinputlisting[style=out]{outputs/gitlog.txt}
+
+\section{Running the Application}
+\begin{lstlisting}[style=out]
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+./run.sh
+.venv/bin/python scripts/seed.py      (optional: adds sample records while the application is running)
+\end{lstlisting}
+The application opens at \texttt{http://127.0.0.1:8501}, and the API documentation is at \texttt{http://127.0.0.1:8010/docs}.
+
+\section{Important Source Code}
+\subsection*{backend/database.py}
+\lstinputlisting[style=py]{../backend/database.py}
+\subsection*{backend/schemas.py}
+\lstinputlisting[style=py]{../backend/schemas.py}
+\subsection*{backend/crud.py}
+\lstinputlisting[style=py]{../backend/crud.py}
+\subsection*{backend/main.py}
+\lstinputlisting[style=py]{../backend/main.py}
+\subsection*{frontend/api\_client.py}
+\lstinputlisting[style=py]{../frontend/api_client.py}
+
+\section{Sample Prompt}
+The complete prompt is quoted in Section 3.3. The file \texttt{docs/AI\_LOG.md} in the repository contains the prompt and the record of errors and fixes.
+
+\section{Additional Screenshot}
+\screenshot{0.38}{mobile.png}{Dashboard in a phone-sized window}
+
+\section{Test Report}
+\lstinputlisting[style=out,basicstyle=\ttfamily\tiny]{outputs/tests.txt}
+
+\section{API Documentation}
+Table~\ref{tab:api} lists all endpoints. Two further examples show the error format.
+
+\Needspace{8\baselineskip}
+Invalid date:
+\lstinputlisting[style=out]{outputs/api_invalid.txt}
+\Needspace{8\baselineskip}
+Deleting a record and reading it afterwards:
+\lstinputlisting[style=out]{outputs/api_delete.txt}
+\end{document}

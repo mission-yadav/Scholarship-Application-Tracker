@@ -1,0 +1,14 @@
+GET /stats/total
+
+HTTP 200
+{"total": 8}
+
+GET /stats/common-provider
+
+HTTP 200
+{"providers": ["Tata Trusts"], "applications": 3}
+
+GET /stats/status-summary
+
+HTTP 200
+{"Applied": 3, "Selected": 3, "Rejected": 2}

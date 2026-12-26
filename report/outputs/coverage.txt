@@ -1,0 +1,19 @@
+......................................................                   [100%]
+coverage: platform darwin, python 3.13.18-final-0
+Name                          Stmts   Miss  Cover
+-------------------------------------------------
+backend/__init__.py               0      0   100%
+backend/crud.py                  40      0   100%
+backend/database.py              23      0   100%
+backend/main.py                  66      2    97%
+backend/schemas.py               50      0   100%
+frontend/api_client.py           41      3    93%
+frontend/app.py                   5      5     0%
+frontend/ui.py                   17      0   100%
+frontend/views/add.py            26      1    96%
+frontend/views/dashboard.py      25      2    92%
+frontend/views/manage.py         44      4    91%
+frontend/views/records.py        17      0   100%
+-------------------------------------------------
+TOTAL                           354     17    95%
+54 passed in 4.79s

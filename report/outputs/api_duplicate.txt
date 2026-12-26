@@ -1,0 +1,4 @@
+POST /applications   (same body again)
+
+HTTP 409
+{"detail": "This scholarship, provider and applied date are already recorded"}

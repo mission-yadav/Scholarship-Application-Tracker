@@ -1,0 +1,8 @@
+DELETE /applications/10
+
+HTTP 204
+
+GET /applications/10
+
+HTTP 404
+{"detail": "Application 10 not found"}

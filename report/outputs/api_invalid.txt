@@ -1,0 +1,5 @@
+PATCH /applications/10
+{"applied_date": "2030-01-01"}
+
+HTTP 422
+{"detail": [{"type": "value_error", "loc": ["body", "applied_date"], "msg": "Value error, applied_date cannot be in the future", "input": "2030-01-01", "ctx": {"error": {}}}]}

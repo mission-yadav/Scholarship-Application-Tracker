@@ -1,0 +1,5 @@
+PATCH /applications/10
+{"status": "Selected"}
+
+HTTP 200
+{"application_id": 10, "scholarship_name": "Merit Scholarship", "provider": "Tata Trusts", "applied_date": "2026-12-01", "status": "Selected"}
