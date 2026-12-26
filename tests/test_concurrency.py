@@ -1,33 +1,13 @@
 """Regression tests that need a real server: the in-process test client hides both bugs."""
 
-import socket
-import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 
-import pytest
 import requests
-import uvicorn
 
 from backend import main
 from backend.database import get_connection
-
-
-@pytest.fixture
-def server(tmp_path, monkeypatch):
-    monkeypatch.setenv("SCHOLARSHIP_DB", str(tmp_path / "live.db"))
-    with socket.socket() as free:
-        free.bind(("127.0.0.1", 0))
-        port = free.getsockname()[1]
-    instance = uvicorn.Server(uvicorn.Config(main.app, port=port, log_level="critical"))
-    thread = threading.Thread(target=instance.run)
-    thread.start()
-    while not instance.started:
-        time.sleep(0.02)
-    yield f"http://127.0.0.1:{port}"
-    instance.should_exit = True
-    thread.join()
 
 
 def record(number):
