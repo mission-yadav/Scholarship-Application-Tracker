@@ -8,6 +8,7 @@ import api_client as api
 from ui import api_errors, flash, show_flash
 
 st.title("Add Record")
+st.caption("Capture a scholarship application and keep its status up to date.")
 show_flash()
 
 # The key changes after each successful save, which gives the user an empty form.

@@ -8,6 +8,7 @@ import api_client as api
 from ui import api_errors, flash, show_flash
 
 st.title("Update / Delete")
+st.caption("Update application details or remove a record you no longer need.")
 show_flash()
 
 with api_errors():

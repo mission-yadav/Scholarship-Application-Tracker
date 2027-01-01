@@ -7,6 +7,7 @@ import api_client as api
 from ui import api_errors
 
 st.title("View Records")
+st.caption("Search and filter applications by scholarship, provider, or status.")
 
 left, right = st.columns([3, 1])
 search = left.text_input("Search by scholarship or provider", max_chars=150)

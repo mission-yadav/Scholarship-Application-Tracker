@@ -10,6 +10,7 @@ from ui import api_errors
 COLOURS = {"Applied": "#257de0", "Selected": "#0aac23", "Rejected": "#dc3c3d"}
 
 st.title("Dashboard")
+st.caption("A clear snapshot of your applications and outcomes.")
 
 with api_errors():
     total = api.total()
@@ -23,15 +24,13 @@ if total == 0:
 tie = len(common["providers"]) > 1
 left, right = st.columns([1, 2])
 left.metric("Total Scholarships Applied", total, border=True, height="stretch")
-right.metric(
-    "Most Common Provider" + (" (tie)" if tie else ""),
-    ", ".join(common["providers"]),
-    delta=f"{common['applications']} application(s)" + (" each" if tie else ""),
-    delta_color="off",
-    delta_arrow="off",
-    border=True,
-    height="stretch",
-)
+with right.container(border=True):
+    st.markdown("**Most Common Provider**" + (" (tie)" if tie else ""))
+    st.write(", ".join(common["providers"]))
+    st.caption(
+        f"{common['applications']} application(s)"
+        + (" for each listed provider" if tie else "")
+    )
 
 st.subheader("Status-wise Summary")
 for column, status in zip(st.columns(3), api.STATUSES):

@@ -102,8 +102,8 @@ def test_dashboard_lists_every_tied_provider(page):
     add("One", "Tata Trusts")
     add("Two", "HDFC Bank")
     app = page("dashboard")
-    assert app.metric[1].label == "Most Common Provider (tie)"
-    assert app.metric[1].value == "HDFC Bank, Tata Trusts"
+    assert any("**Most Common Provider** (tie)" in item.value for item in app.markdown)
+    assert any("HDFC Bank, Tata Trusts" in item.value for item in app.markdown)
 
 
 def test_dashboard_shows_the_three_statistics(page):
@@ -113,11 +113,12 @@ def test_dashboard_shows_the_three_statistics(page):
     app = page("dashboard")
     assert {metric.label: metric.value for metric in app.metric} == {
         "Total Scholarships Applied": "3",
-        "Most Common Provider": "Tata Trusts",
         "Applied": "0",
         "Selected": "1",
         "Rejected": "2",
     }
+    assert any("Most Common Provider" in item.value for item in app.markdown)
+    assert any("Tata Trusts" in item.value for item in app.markdown)
 
 
 def test_pages_explain_that_the_api_is_down(monkeypatch):
