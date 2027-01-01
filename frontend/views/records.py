@@ -21,7 +21,7 @@ if not records:
 
 table = pd.DataFrame(records)
 table["applied_date"] = pd.to_datetime(table["applied_date"])
-st.caption(f"{len(table)} record(s), newest first")
+st.caption(f"{len(table)} record(s), newest added first")
 st.dataframe(
     table,
     hide_index=True,

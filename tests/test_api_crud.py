@@ -67,18 +67,19 @@ def test_duplicate_is_rejected_with_409_ignoring_case(client, add):
     assert "already recorded" in response.json()["detail"]
 
 
-def test_list_is_newest_first_and_can_be_filtered(client, add):
-    add("Older", "Alpha Fund", "2026-01-10", "Rejected")
-    add("Newer", "Beta Fund", "2026-05-10", "Selected")
+def test_list_is_newest_added_first_and_can_be_filtered(client, add):
+    add("Added first", "Alpha Fund", "2026-05-10", "Rejected")
+    add("Added second", "Beta Fund", "2026-01-10", "Selected")
 
-    def names(**params):
+    def rows(**params):
         rows = client.get("/applications", params=params).json()
-        return [row["scholarship_name"] for row in rows]
+        return rows
 
-    assert names() == ["Newer", "Older"]
-    assert names(status="Rejected") == ["Older"]
-    assert names(search="beta") == ["Newer"]
-    assert names(status="Rejected", search="beta") == []
+    assert [row["application_id"] for row in rows()] == [2, 1]
+    assert [row["scholarship_name"] for row in rows()] == ["Added second", "Added first"]
+    assert [row["scholarship_name"] for row in rows(status="Rejected")] == ["Added first"]
+    assert [row["scholarship_name"] for row in rows(search="beta")] == ["Added second"]
+    assert rows(status="Rejected", search="beta") == []
     assert client.get("/applications", params={"status": "Pending"}).status_code == 422
 
 

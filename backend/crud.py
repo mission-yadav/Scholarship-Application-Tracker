@@ -26,7 +26,7 @@ def get(connection: sqlite3.Connection, application_id: int) -> dict | None:
 def find(
     connection: sqlite3.Connection, status: str | None = None, search: str | None = None
 ) -> list[dict]:
-    """List records, newest first, optionally filtered by status and by name/provider text."""
+    """List records by descending ID, optionally filtered by status and name/provider text."""
     conditions, values = [], []
     if status:
         conditions.append("status = ?")
@@ -36,7 +36,7 @@ def find(
         values += [search, search]
     where = f"WHERE {' AND '.join(conditions)} " if conditions else ""
     rows = connection.execute(
-        f"SELECT {COLUMNS} FROM applications {where}ORDER BY applied_date DESC, application_id DESC",
+        f"SELECT {COLUMNS} FROM applications {where}ORDER BY application_id DESC",
         values,
     )
     return [dict(row) for row in rows]
