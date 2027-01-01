@@ -19,7 +19,7 @@ if not records:
     st.info("No records found.")
     st.stop()
 
-table = pd.DataFrame(records)
+table = pd.DataFrame(records).drop(columns=["application_id"])
 table["applied_date"] = pd.to_datetime(table["applied_date"])
 st.caption(f"{len(table)} record(s), newest added first")
 st.dataframe(
@@ -27,7 +27,6 @@ st.dataframe(
     hide_index=True,
     width="stretch",
     column_config={
-        "application_id": st.column_config.NumberColumn("ID", width="small"),
         "scholarship_name": "Scholarship Name",
         "provider": "Provider",
         "applied_date": st.column_config.DateColumn("Applied Date", format="DD MMM YYYY"),

@@ -60,6 +60,7 @@ def test_records_page_filters(page):
     add("Second", status="Rejected")
     app = page("records")
     assert len(app.dataframe[0].value) == 2
+    assert "application_id" not in app.dataframe[0].value.columns
     app.selectbox[0].select("Rejected").run()
     assert list(app.dataframe[0].value["scholarship_name"]) == ["Second"]
     app.text_input[0].input("nothing like this").run()
